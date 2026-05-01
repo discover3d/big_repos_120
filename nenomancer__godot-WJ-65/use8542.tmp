@@ -1,0 +1,74 @@
+[gd_scene load_steps=9 format=3 uid="uid://dxabphe583t1w"]
+
+[ext_resource type="Script" path="res://user_interface.gd" id="1_8ynky"]
+[ext_resource type="Shader" path="res://bg_noise.gdshader" id="2_6eibw"]
+[ext_resource type="Texture2D" uid="uid://da4hbvcigs587" path="res://icon.svg" id="3_nas2d"]
+
+[sub_resource type="Gradient" id="Gradient_b0c42"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_r7vqv"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_l8ljl"]
+color_ramp = SubResource("Gradient_b0c42")
+noise = SubResource("FastNoiseLite_r7vqv")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bukc2"]
+shader = ExtResource("2_6eibw")
+shader_parameter/noise_offset = null
+shader_parameter/texture_1 = SubResource("NoiseTexture2D_l8ljl")
+
+[sub_resource type="LabelSettings" id="LabelSettings_soq4g"]
+
+[node name="UserInterface" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8ynky")
+
+[node name="Background" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_bukc2")
+scale = Vector2(6.27344, 6.25781)
+texture = ExtResource("3_nas2d")
+centered = false
+region_rect = Rect2(0, 500, 0, 0)
+
+[node name="TextContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -25.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="IntroText1" type="Label" parent="TextContainer"]
+layout_mode = 2
+text = "This is the intro text"
+label_settings = SubResource("LabelSettings_soq4g")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IntroText2" type="Label" parent="TextContainer"]
+layout_mode = 2
+text = "This is the intro text"
+label_settings = SubResource("LabelSettings_soq4g")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 378.0
+offset_top = 331.0
+offset_right = 423.0
+offset_bottom = 362.0
+text = "Next"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0

@@ -1,0 +1,87 @@
+[gd_scene load_steps=10 format=3 uid="uid://cettirweceywv"]
+
+[ext_resource type="Script" path="res://game.gd" id="1_3k8xh"]
+[ext_resource type="PackedScene" uid="uid://m5oka3dxiq0j" path="res://button.tscn" id="2_67ycv"]
+[ext_resource type="AudioStream" uid="uid://ckjfgtaer5ak2" path="res://Assets/piano/grand_piano_c.wav" id="3_pwwop"]
+[ext_resource type="AudioStream" uid="uid://dslrwpujotpfs" path="res://Assets/piano/grand_piano_f.wav" id="4_ghkiq"]
+[ext_resource type="AudioStream" uid="uid://u3m7swuamagw" path="res://Assets/piano/grand_piano_a.wav" id="5_4b2ui"]
+
+[sub_resource type="Gradient" id="Gradient_xvx8v"]
+colors = PackedColorArray(0.650538, 0.364035, 0.536348, 1, 0.965937, 0.594153, 0.5288, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_lkut6"]
+frequency = 0.0001
+offset = Vector3(0, -48.39, 0)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_j8wg2"]
+width = 800
+height = 800
+color_ramp = SubResource("Gradient_xvx8v")
+noise = SubResource("FastNoiseLite_lkut6")
+
+[sub_resource type="LabelSettings" id="LabelSettings_pybci"]
+
+[node name="Level1" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Screen" type="CenterContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Background" type="TextureRect" parent="Screen"]
+layout_mode = 2
+texture = SubResource("NoiseTexture2D_j8wg2")
+
+[node name="MainContainer" type="VBoxContainer" parent="Screen"]
+layout_mode = 2
+script = ExtResource("1_3k8xh")
+
+[node name="TextContainer" type="VBoxContainer" parent="Screen/MainContainer"]
+layout_mode = 2
+
+[node name="IntroText1" type="Label" parent="Screen/MainContainer/TextContainer"]
+layout_mode = 2
+text = "This is the intro text"
+label_settings = SubResource("LabelSettings_pybci")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IntroText2" type="Label" parent="Screen/MainContainer/TextContainer"]
+layout_mode = 2
+text = "This is the intro text"
+label_settings = SubResource("LabelSettings_pybci")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Colors" type="HBoxContainer" parent="Screen/MainContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Button" parent="Screen/MainContainer/Colors" instance=ExtResource("2_67ycv")]
+layout_mode = 2
+current_sound = ExtResource("3_pwwop")
+current_color = Color(0.698039, 0, 0.584314, 1)
+
+[node name="Button2" parent="Screen/MainContainer/Colors" instance=ExtResource("2_67ycv")]
+layout_mode = 2
+current_sound = ExtResource("4_ghkiq")
+
+[node name="Button3" parent="Screen/MainContainer/Colors" instance=ExtResource("2_67ycv")]
+layout_mode = 2
+current_sound = ExtResource("5_4b2ui")
+
+[node name="MainSound" type="AudioStreamPlayer" parent="Screen/MainContainer"]
+
+[node name="CorrectNote" type="Label" parent="Screen/MainContainer"]
+layout_mode = 2
+text = "Correct Note: C#"
+label_settings = SubResource("LabelSettings_pybci")
+horizontal_alignment = 1
+vertical_alignment = 1
